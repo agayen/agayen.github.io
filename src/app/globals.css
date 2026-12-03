@@ -1,26 +1,188 @@
-@import "tailwindcss";
+/* Only scan src/ for class names, not the whole project root. */
+@import "tailwindcss" source(none);
+@source "../";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --paper: #07090c;
+  --ink: #e8f1ec;
+  --muted: #7d8a84;
+  --line: #1c2723;
+  --signal: #7cffb2;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-signal: var(--signal);
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--paper);
+  color: var(--ink);
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--signal);
+  color: #07090c;
+}
+
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  animation: marquee 40s linear infinite;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.rise {
+  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+.caret::after {
+  content: "▍";
+  color: var(--signal);
+  animation: blink 1s steps(1) infinite;
+  margin-left: 2px;
+}
+
+/* Gradient text for headline accents.
+   The gradient only paints inside the element box, so padding gives descenders (y, g, p) room.
+   The negative margin cancels the extra space so the layout does not move. */
+.text-gradient {
+  background: linear-gradient(90deg, var(--signal), #5eead4 45%, #38bdf8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-bottom: 0.2em;
+  margin-bottom: -0.2em;
+}
+
+/* Scroll reveal: starts hidden, .is-in is added by the Reveal component */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Cursor-following light on cards */
+.spotlight {
+  --mx: 50%;
+  --my: 50%;
+  transition: border-color 0.3s ease;
+}
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(420px circle at var(--mx) var(--my), rgba(124, 255, 178, 0.13), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.spotlight:hover::before {
+  opacity: 1;
+}
+.spotlight:hover {
+  border-color: rgba(124, 255, 178, 0.45);
+}
+.spotlight > * {
+  position: relative;
+}
+
+/* Soft drifting colour blobs behind the hero */
+.glow-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  opacity: 0.35;
+  pointer-events: none;
+  animation: drift 18s ease-in-out infinite alternate;
+}
+@keyframes drift {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(40px, -30px) scale(1.1); }
+}
+
+.float {
+  animation: float 6s ease-in-out infinite;
+}
+@keyframes float {
+  50% { transform: translateY(-8px); }
+}
+
+.pulse-dot {
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(124, 255, 178, 0.6); }
+  70% { box-shadow: 0 0 0 8px rgba(124, 255, 178, 0); }
+}
+
+/* Fade the ends of the stack ticker */
+.marquee-mask {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+
+section[id] {
+  scroll-margin-top: 4rem;
+}
+
+/* Direction variants for Reveal: start offset, then .is-in resets it */
+.reveal-left {
+  transform: translate3d(-56px, 0, 0);
+}
+.reveal-right {
+  transform: translate3d(56px, 0, 0);
+}
+.reveal-scale {
+  transform: scale(0.9);
+}
+
+/* Soft glow for the active phone-dock icon */
+.text-glow {
+  text-shadow: 0 0 12px rgba(124, 255, 178, 0.8);
+}
+
+/* Timeline fill: a soft gradient line with a glowing tip */
+.timeline-bar {
+  background: linear-gradient(180deg, #7cffb2 0%, #5eead4 60%, #38bdf8 100%);
+  box-shadow: 0 0 14px rgba(124, 255, 178, 0.6);
+  transition: transform 0.15s linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track, .rise, .caret::after, .glow-orb, .float, .pulse-dot { animation: none; }
+  .reveal, .reveal-left, .reveal-right, .reveal-scale { opacity: 1; transform: none; transition: none; }
+  .timeline-bar { transition: none; }
 }

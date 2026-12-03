@@ -1,0 +1,346 @@
+{
+  "meta": {
+    "title": "Abhijit Gayen — Platform & Backend Engineer",
+    "description": "Abhijit Gayen is a platform and backend engineer in Kolkata building GPU infrastructure, multi-node inference, InfiniBand networking and blockchain data services.",
+    "url": "https://agayen.github.io",
+    "location": "Kolkata, India",
+    "version": "v2026.11",
+    "status": "open to backend & platform roles"
+  },
+  "nav": [
+    {
+      "label": "./work",
+      "href": "#work"
+    },
+    {
+      "label": "./git-log",
+      "href": "#log"
+    },
+    {
+      "label": "./stack",
+      "href": "#stack"
+    },
+    {
+      "label": "./contact",
+      "href": "#contact"
+    }
+  ],
+  "hero": {
+    "eyebrow": "Platform & backend engineer",
+    "firstName": "Abhijit",
+    "lastName": "Gayen",
+    "summary": "I build GPU infrastructure, distributed systems and blockchain data services, from C++ networking up to the APIs on top.",
+    "buttons": [
+      {
+        "label": "./open-work",
+        "href": "#work",
+        "primary": true
+      },
+      {
+        "label": "mailto:agayen04",
+        "href": "mailto:agayen04@gmail.com",
+        "primary": false
+      }
+    ],
+    "terminal": {
+      "title": "zsh — 80×24",
+      "lines": [
+        "$ whoami",
+        "abhijit-gayen",
+        "$ cat role.txt",
+        "platform & backend engineer — kolkata",
+        "$ kubectl get gpus --all-nodes",
+        "h100-01   Running   passthrough",
+        "h100-02   Running   passthrough",
+        "$ echo $STATUS",
+        "open to backend & platform roles"
+      ]
+    }
+  },
+  "metrics": [
+    {
+      "value": 5,
+      "suffix": "+",
+      "label": "years shipping",
+      "detail": "since 2021"
+    },
+    {
+      "value": 6,
+      "label": "chains indexed",
+      "detail": "BTC · ETH · SOL · TRON · TON · Spark"
+    },
+    {
+      "value": 40,
+      "prefix": "+",
+      "suffix": "%",
+      "label": "chat engagement",
+      "detail": "CogoVerse NLP bot"
+    },
+    {
+      "value": 20,
+      "prefix": "−",
+      "suffix": "%",
+      "label": "support requests",
+      "detail": "CogoVerse NLP bot"
+    }
+  ],
+  "work": {
+    "command": "ls -la ./work",
+    "items": [
+      {
+        "name": "binance-p2p-bot/",
+        "kind": "Go · Docker · SQLite",
+        "desc": "Telegram bot for real-time Binance trading flows. HMAC-SHA256 signing, priority job queue.",
+        "href": "#work"
+      },
+      {
+        "name": "botbridge/",
+        "kind": "Node · React · WhatsApp API",
+        "desc": "Intent-based chatbot with a React chat interface, deployed on Render and Vercel.",
+        "href": "#work"
+      },
+      {
+        "name": "portfolio-v1/",
+        "kind": "Next.js · Vercel",
+        "desc": "SEO-focused Next.js site with a Node-powered chatbot and custom CSS.",
+        "href": "#work"
+      }
+    ]
+  },
+  "experience": {
+    "command": "git log --graph --oneline experience",
+    "commits": [
+      {
+        "hash": "a7f3c21",
+        "date": "2026-09",
+        "company": "Tether",
+        "role": "Software Development Services",
+        "current": true,
+        "message": "feat(gpu): KubeVirt GPU passthrough platform, TOTP + passkey auth",
+        "details": [
+          "Built a GPU infrastructure management platform from the ground up, using Kubernetes and KubeVirt.",
+          "Added secure TOTP and passkey authentication.",
+          "Built low-level networking and control components in JavaScript and C++ (Node.js native addons).",
+          "Provisioned multi-node H100 GPU containers with GPU passthrough.",
+          "Used nvidia-smi to inspect GPU health, utilisation and topology across the H100 nodes.",
+          "Worked on InfiniBand networking for high-bandwidth, low-latency communication between GPU nodes.",
+          "Set up sub-cluster networking so GPU workloads could be isolated and scheduled per cluster.",
+          "Configured the NVLink partition fabric manager to group GPUs into NVLink domains for multi-GPU workloads.",
+          "Built multi-node inference serving, with model workloads spread across GPU nodes.",
+          "Delivered multi-node GPU containers with high-speed InfiniBand support, so containers can communicate across nodes at low latency."
+        ],
+        "stack": [
+          "Kubernetes",
+          "KubeVirt",
+          "JavaScript",
+          "C++",
+          "Node.js",
+          "TOTP",
+          "Passkeys",
+          "Docker",
+          "nvidia-smi",
+          "InfiniBand",
+          "Sub-cluster networking",
+          "NVLink Fabric Manager",
+          "Multi-node inference",
+          "Multi-node GPU containers"
+        ]
+      },
+      {
+        "hash": "91bd0e4",
+        "date": "2025-07",
+        "company": "Tether",
+        "role": "Software Development Services",
+        "current": true,
+        "message": "feat(indexers): Tron, TON, Ethereum, Solana, Bitcoin, Spark",
+        "details": [
+          "Built backend services for a blockchain-based Tip Jar Wallet, enabling micro-tipping with BTC and USDT.",
+          "Designed and deployed high-performance indexers across Tron, TON, Ethereum, Solana, Bitcoin and Spark.",
+          "Used P2P Holepunch technology for the indexer networking."
+        ],
+        "stack": [
+          "Tron",
+          "TON",
+          "Ethereum",
+          "Solana",
+          "Bitcoin",
+          "Spark",
+          "Holepunch",
+          "PostgreSQL"
+        ]
+      },
+      {
+        "hash": "4e9d2b8",
+        "date": "2024-09",
+        "company": "Tether",
+        "role": "Software Development Services",
+        "current": true,
+        "message": "feat(ai): GPU-accelerated VM for decentralized AI training",
+        "details": [
+          "Built a GPU-accelerated virtual machine for decentralized AI model training.",
+          "Used GPU passthrough and Docker to give workloads direct GPU access.",
+          "Integrated peer-to-peer communication through Holepunch, with Node.js native addons for direct GPU control."
+        ],
+        "stack": [
+          "GPU passthrough",
+          "Docker",
+          "Holepunch",
+          "Node.js",
+          "JavaScript"
+        ]
+      },
+      {
+        "hash": "5c20a8f",
+        "date": "2023-05",
+        "company": "PearTree",
+        "role": "JavaScript Developer",
+        "message": "feat(p2p): Holepunch VPN PoC, Whisper Tiny in Bare + Electron",
+        "details": [
+          "Collaborated on deploying the Whisper Tiny AI model locally inside a Bare JavaScript runtime, using Electron.js and Bare addons.",
+          "Developed a proof-of-concept peer-to-peer VPN using Holepunch, inspired by WireGuard.",
+          "Implemented networking components in C++ using Node-gyp, and built the peer pipeline with Hyperswarm."
+        ],
+        "stack": [
+          "Bare",
+          "Electron.js",
+          "Holepunch",
+          "Hyperswarm",
+          "C++",
+          "Node-gyp",
+          "WireGuard"
+        ]
+      },
+      {
+        "hash": "e18d7b6",
+        "date": "2023-08",
+        "company": "Cogoport",
+        "role": "Software Development Engineer 1",
+        "message": "feat(realtime): WebRTC conferencing, CogoVerse NLP bot, CogoOne",
+        "details": [
+          "Built a video-conferencing solution with Express.js and WebRTC, improving real-time collaboration by 10%.",
+          "Led CogoVerse, a WhatsApp and web chatbot with NLP, PyTorch and FastAPI: +40% engagement, −20% support requests.",
+          "Built CogoOne, an omnichannel system across WhatsApp, Telegram, Zalo and email, tied to a $1M monthly revenue increase.",
+          "Built a lead segmentation system with Ruby on Rails, Next.js and PostgreSQL, improving campaign conversion by 30%."
+        ],
+        "stack": [
+          "Express.js",
+          "WebRTC",
+          "FastAPI",
+          "PyTorch",
+          "Next.js",
+          "Firebase",
+          "Ruby on Rails",
+          "PostgreSQL"
+        ]
+      },
+      {
+        "hash": "03ab9c5",
+        "date": "2021-06",
+        "company": "Edventure",
+        "role": "Front End Developer Intern",
+        "message": "feat(web): responsive interactive front end",
+        "details": [
+          "Developed responsive web applications with cross-device compatibility.",
+          "Designed interactive interfaces with HTML, CSS and JavaScript, using ScrollReveal.js and Typed.js."
+        ],
+        "stack": [
+          "HTML",
+          "CSS",
+          "JavaScript",
+          "ScrollReveal.js",
+          "Typed.js"
+        ]
+      }
+    ]
+  },
+  "stack": {
+    "command": "printenv STACK",
+    "groups": [
+      {
+        "label": "backend",
+        "items": [
+          "node",
+          "go",
+          "python",
+          "fastapi",
+          "postgres",
+          "mongodb",
+          "sqlite"
+        ]
+      },
+      {
+        "label": "frontend",
+        "items": [
+          "react",
+          "next.js",
+          "typescript",
+          "tailwind",
+          "webrtc",
+          "electron"
+        ]
+      },
+      {
+        "label": "infra",
+        "items": [
+          "kubernetes",
+          "kubevirt",
+          "docker",
+          "gpu-passthrough",
+          "aws-ec2"
+        ]
+      },
+      {
+        "label": "chains",
+        "items": [
+          "bitcoin",
+          "ethereum",
+          "solana",
+          "tron",
+          "ton",
+          "spark"
+        ]
+      }
+    ]
+  },
+  "education": {
+    "command": "cat ./education.yml",
+    "items": [
+      "M.Sc. Mathematics & Computing, IIT Guwahati (2020–2022, GPA 8.82)",
+      "B.Sc. Mathematics, Ramakrishna Mission Vivekananda Centenary College (2017–2020, GPA 8.74)"
+    ]
+  },
+  "achievements": {
+    "command": "cat ./achievements.txt",
+    "items": [
+      "ICPC 2021 — All India Rank 82",
+      "JAM 2020 — All India Rank 312 (Mathematics)",
+      "SVMCM merit scholarship — INR 54,000"
+    ]
+  },
+  "contact": {
+    "command": "./contact --open",
+    "heading": "Let's ship something",
+    "links": [
+      {
+        "label": "agayen04@gmail.com",
+        "href": "mailto:agayen04@gmail.com"
+      },
+      {
+        "label": "+91 70441 36740",
+        "href": "tel:+917044136740"
+      },
+      {
+        "label": "github.com/agayen",
+        "href": "https://github.com/agayen"
+      },
+      {
+        "label": "linkedin.com/in/agayen04",
+        "href": "https://www.linkedin.com/in/agayen04"
+      }
+    ]
+  },
+  "footer": {
+    "left": "exit 0",
+    "right": "© Abhijit Gayen"
+  }
+}
