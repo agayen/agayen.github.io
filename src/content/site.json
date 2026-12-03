@@ -5,7 +5,7 @@
     "url": "https://agayen.github.io",
     "location": "Kolkata, India",
     "version": "v2026.11",
-    "status": "open to backend & platform roles"
+    "status": "building GPU infrastructure"
   },
   "nav": [
     {
@@ -55,9 +55,7 @@
         "platform & backend engineer — kolkata",
         "$ kubectl get gpus --all-nodes",
         "h100-01   Running   passthrough",
-        "h100-02   Running   passthrough",
-        "$ echo $STATUS",
-        "open to backend & platform roles"
+        "h100-02   Running   passthrough"
       ]
     }
   },
