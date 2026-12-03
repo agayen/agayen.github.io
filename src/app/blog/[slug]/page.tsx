@@ -7,8 +7,22 @@ import { getAllPosts, getPost } from "@/lib/blog";
 import { Reveal } from "@/components/reveal";
 import { TypedPrompt } from "@/components/typed-prompt";
 import { TagList, formatDate } from "@/components/post-list";
+import { PostToc, type TocItem } from "@/components/post-toc";
+import { PostCopy } from "@/components/post-copy";
 
 export const dynamicParams = false;
+
+// The section links for the sidebar: the h2 and h3 headings the Markdown renderer gave an id.
+function headingsOf(html: string): TocItem[] {
+  const decode = (s: string) =>
+    s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&");
+  return [...html.matchAll(/<h([23]) id="([^"]+)">([\s\S]*?)<\/h\1>/g)].map((m) => ({
+    level: Number(m[1]) as 2 | 3,
+    id: m[2],
+    // Drop the heading's "#" link so only the heading text is used.
+    text: decode(m[3].replace(/<a class="heading-anchor"[\s\S]*?<\/a>/g, "").replace(/<[^>]+>/g, "").trim()),
+  }));
+}
 
 export function generateStaticParams() {
   return getAllPosts().map((post) => ({ slug: post.slug }));
@@ -65,10 +79,13 @@ export default async function BlogPost({ params }: Props) {
     inLanguage: "en-US",
   };
 
+  const toc = headingsOf(post.html);
+
   // Same structure as the blog list: terminal prompt, gradient heading, then content,
-  // all in the shared page frame.
+  // all in the shared page frame. Wide screens get a sticky "on this page" sidebar.
   return (
-    <article className="flex flex-col gap-8 pb-20 pt-28">
+    <div className="grid gap-12 pb-20 pt-28 lg:grid-cols-[minmax(0,1fr)_15rem]">
+    <article className="flex min-w-0 flex-col gap-8">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
@@ -104,9 +121,12 @@ export default async function BlogPost({ params }: Props) {
         <TagList tags={post.tags} />
       </header>
 
+      <PostToc items={toc} variant="inline" />
+
       <Reveal variant="up">
         <div className="prose-blog border-t border-emerald-400/10 pt-8" dangerouslySetInnerHTML={{ __html: post.html }} />
       </Reveal>
+      <PostCopy />
 
       <div className="border-t border-emerald-400/10 pt-8">
         <Link
@@ -120,5 +140,11 @@ export default async function BlogPost({ params }: Props) {
         </Link>
       </div>
     </article>
+
+    {/* No self-alignment: the aside stretches to the article's height, which gives the sticky sidebar room to follow the reader. */}
+    <aside>
+      <PostToc items={toc} variant="side" />
+    </aside>
+    </div>
   );
 }

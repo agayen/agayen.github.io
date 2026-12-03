@@ -3,8 +3,8 @@ import path from "node:path";
 
 // Blog posts are Markdown files in content/blog, read at build time.
 // There is no Markdown library: this file has a small renderer for the everyday subset
-// (headings, paragraphs, lists, quotes, code blocks, links, images, emphasis), so the
-// project adds no dependencies and the browser downloads no parser.
+// (headings with "#" anchors, paragraphs, lists, tables, quotes, code blocks, links, images,
+// emphasis), so the project adds no dependencies and the browser downloads no parser.
 //
 // Frontmatter (between two --- lines at the top of the file):
 //   title    (required) post title
@@ -133,8 +133,11 @@ export function renderMarkdown(md: string): string {
       i++;
       while (i < lines.length && !/^```\s*$/.test(lines[i])) body.push(lines[i++]);
       i++; // closing fence
-      const lang = fence[1] ? ` data-lang="${escapeHtml(fence[1])}"` : "";
-      out.push(`<pre${lang}><code>${escapeHtml(body.join("\n"))}</code></pre>`);
+      // The header bar (language name, copy button) stays put while the code itself scrolls sideways.
+      const lang = escapeHtml(fence[1] ?? "");
+      out.push(
+        `<div class="code-block"><div class="code-bar"><span class="code-lang">${lang}</span></div><pre><code>${escapeHtml(body.join("\n"))}</code></pre></div>`,
+      );
       continue;
     }
 
@@ -149,7 +152,10 @@ export function renderMarkdown(md: string): string {
     if (heading) {
       flush();
       const level = heading[1].length;
-      out.push(`<h${level} id="${slugify(heading[2])}">${inline(heading[2])}</h${level}>`);
+      const id = slugify(heading[2]);
+      out.push(
+        `<h${level} id="${id}">${inline(heading[2])} <a class="heading-anchor" href="#${id}" aria-label="Link to this section">#</a></h${level}>`,
+      );
       i++;
       continue;
     }
@@ -168,6 +174,26 @@ export function renderMarkdown(md: string): string {
       const quoted: string[] = [];
       while (i < lines.length && /^>\s?/.test(lines[i])) quoted.push(lines[i++].replace(/^>\s?/, ""));
       out.push(`<blockquote>${renderMarkdown(quoted.join("\n"))}</blockquote>`);
+      continue;
+    }
+
+    // Table: a header row, a separator row of dashes, then body rows. Every row has pipes at its ends.
+    const tableRow = /^\s*\|.*\|\s*$/;
+    const tableSep = /^\s*\|(\s*:?-{3,}:?\s*\|)+\s*$/;
+    if (tableRow.test(line) && i + 1 < lines.length && tableSep.test(lines[i + 1])) {
+      flush();
+      const cells = (row: string) => row.trim().slice(1, -1).split("|").map((c) => c.trim());
+      const head = cells(line);
+      i += 2;
+      const rows: string[][] = [];
+      while (i < lines.length && tableRow.test(lines[i])) rows.push(cells(lines[i++]));
+      const th = head.map((c) => `<th>${inline(c)}</th>`).join("");
+      const tb = rows
+        .map((r) => `<tr>${r.map((c) => `<td>${inline(c)}</td>`).join("")}</tr>`)
+        .join("");
+      out.push(
+        `<div class="table-wrap"><table><thead><tr>${th}</tr></thead><tbody>${tb}</tbody></table></div>`,
+      );
       continue;
     }
 

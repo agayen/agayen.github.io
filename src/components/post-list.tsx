@@ -3,6 +3,8 @@ import site from "@/content/site.json";
 import type { PostMeta } from "@/lib/blog";
 import { Reveal } from "@/components/reveal";
 import { SpotlightCard } from "@/components/spotlight-card";
+import { CopyLinkButton } from "@/components/copy-link-button";
+import { SITE_URL } from "@/lib/site-url";
 
 const panel = "rounded-xl border border-emerald-400/20 bg-black/60";
 
@@ -15,19 +17,24 @@ export function formatDate(iso: string) {
   });
 }
 
-// Tags link to their own page. Used on the list and on each post.
+// Tags link to their own page, with a copy-link button beside each one.
+// Used on the list and on each post.
 export function TagList({ tags }: { tags: string[] }) {
   if (tags.length === 0) return null;
   return (
     <ul className="flex flex-wrap gap-2">
       {tags.map((tag) => (
-        <li key={tag}>
+        <li
+          key={tag}
+          className="inline-flex items-stretch overflow-hidden rounded-md border border-teal-400/20 bg-black/50 font-mono text-[11px] transition hover:border-teal-400/50"
+        >
           <Link
             href={`/blog/tag/${tag}`}
-            className="rounded-full border border-teal-400/20 bg-teal-400/5 px-2.5 py-0.5 text-[11px] text-teal-200/90 transition hover:border-teal-400/50 hover:text-teal-100"
+            className="px-2.5 py-1 text-teal-200/90 transition hover:bg-teal-400/10 hover:text-teal-100"
           >
-            #{tag}
+            <span className="text-zinc-500">$ </span>#{tag}
           </Link>
+          <CopyLinkButton url={`${SITE_URL}/blog/tag/${tag}`} label={`#${tag}`} />
         </li>
       ))}
     </ul>

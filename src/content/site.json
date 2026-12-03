@@ -98,10 +98,10 @@
         "href": "#work"
       },
       {
-        "name": "botbridge/",
-        "kind": "Node · React · WhatsApp API",
-        "desc": "Intent-based chatbot with a React chat interface, deployed on Render and Vercel.",
-        "href": "#work"
+        "name": "termlux/",
+        "kind": "Node · npm · ANSI",
+        "desc": "Zero-dependency terminal UI styling for modern CLIs: design tokens, components, smart logs and animations. Published on npm.",
+        "href": "https://github.com/agayen/termlux"
       },
       {
         "name": "portfolio-v1/",
@@ -328,10 +328,6 @@
       {
         "label": "agayen04@gmail.com",
         "href": "mailto:agayen04@gmail.com"
-      },
-      {
-        "label": "+91 70441 36740",
-        "href": "tel:+917044136740"
       },
       {
         "label": "github.com/agayen",

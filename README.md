@@ -18,7 +18,10 @@ build for GitHub Pages.
 - Scroll-linked parallax, reveal animations and a scrolled header
 - Responsive layout, with a floating bottom navigation dock on phones
 - Respects `prefers-reduced-motion`
-- Blog: Markdown posts in `content/blog`, rendered at build time by a small built-in renderer (no Markdown dependency), with pagination, tag pages, reading time and an RSS feed
+- Blog: Markdown posts in `content/blog`, rendered at build time by a small built-in renderer (no Markdown dependency), with headings, tables, pagination, tag pages, reading time and an RSS feed
+- Post navigation: an "On this page" sidebar lists each section and its subsections, with a reading-progress bar and the current section highlighted as you scroll. On narrow screens it becomes a collapsible list
+- Shareable links: each section heading has a `#` link with a copy icon that appears on hover, and each tag has a copy-link icon
+- Code blocks: each block has a header with its language and a copy icon. Long lines scroll sideways with a thin scrollbar, and the header stays in place
 - SEO: page metadata, Open Graph and Twitter cards, JSON-LD (Person, ProfilePage and BlogPosting), `robots.txt`, a generated `sitemap.xml`
 - Logo and favicon set (SVG, PNG, ICO, Apple touch icon)
 
@@ -92,6 +95,20 @@ Frontmatter fields:
 
 The sample posts in `content/blog` show the format. Replace or delete them when you publish your own.
 
+### Sections, subsections and tables
+
+- `##` starts a section and `###` starts a subsection. Both appear in the post's "On this page" sidebar, with subsections nested under their section. Keep the headings short, since they are the sidebar's labels.
+- Every heading gets an automatic `#` link and a copy icon for its URL. Code blocks get a copy icon for their code. You do not need to add anything for these.
+- Tables use pipes, with a header row and a separator row:
+
+  ```markdown
+  | Tool | Colours | Components |
+  | ---- | ------- | ---------- |
+  | Chalk | Yes | No |
+  ```
+
+- The renderer supports headings, paragraphs, lists, tables, quotes, code blocks, links, images and emphasis. It does not support nested lists or footnotes.
+
 Tags and file names must use lowercase letters, numbers and hyphens. The names `page` and `tag` are reserved.
 
 ### Pagination and tags
@@ -99,11 +116,13 @@ Tags and file names must use lowercase letters, numbers and hyphens. The names `
 - The list at `/blog` shows `perPage` posts per page (default 6, set in `src/content/site.json`). Page 2 is `/blog/page/2`, and so on.
 - Each tag has its own page at `/blog/tag/<tag>` listing all posts with that tag. Tags are also listed at the top of the blog.
 - All of these pages are generated at build time, so they work on GitHub Pages.
+- Each tag, in a post's header and on the list, has a copy-link icon for its tag page.
 
 Other places to know about:
 
 - `src/app/layout.tsx`: global metadata, Open Graph and Twitter settings
 - `src/app/page.tsx`: page structure, structured data (JSON-LD)
+- `src/app/blog/[slug]/page.tsx`: a blog post, with its sidebar (`src/components/post-toc.tsx`)
 - `src/app/globals.css`: theme colours, animations, and the `.prose-blog` styles for blog posts
 - `src/app/icon.svg`: the logo source. `src/components/logo.tsx` must match it.
 - `public/robots.txt`: the production URL in it is rewritten by the deploy workflow for the actual GitHub Pages address.
@@ -117,7 +136,7 @@ src/
   app/          Routes (home, blog, feed.xml, sitemap), layout, global CSS, icons
   components/   UI and animation components (header, reveal, parallax, typers, ...)
   content/      site.json, the single source for page text
-  lib/          Blog loader and Markdown rendering, class names, site URL
+  lib/          Blog loader and Markdown rendering, clipboard helper, class names, site URL
 public/         Static files served as-is (robots.txt, .nojekyll)
 .github/
   workflows/    deploy.yml, the GitHub Pages deployment

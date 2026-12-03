@@ -20,7 +20,10 @@ export async function GET() {
       <guid isPermaLink="true">${url}</guid>
       <pubDate>${new Date(`${post.date}T00:00:00Z`).toUTCString()}</pubDate>
       <description>${escape(post.summary)}</description>
-      <content:encoded><![CDATA[${(full?.html ?? "").replace(/\]\]>/g, "]]]]><![CDATA[>")}]]></content:encoded>
+      <content:encoded><![CDATA[${(full?.html ?? "")
+  // The "#" heading links only work on the site, so feed readers get the headings without them.
+  .replace(/<a class="heading-anchor"[\s\S]*?<\/a>/g, "")
+  .replace(/\]\]>/g, "]]]]><![CDATA[>")}]]></content:encoded>
     </item>`;
     })
   );

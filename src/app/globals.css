@@ -69,6 +69,20 @@ body {
   margin-left: 2px;
 }
 
+/* Sidebar lines fade in as the terminal prints them. */
+@keyframes toc-in {
+  from { opacity: 0; transform: translateX(-6px); }
+  to { opacity: 1; transform: none; }
+}
+.toc-line {
+  animation: toc-in 0.45s ease both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .toc-line {
+    animation: none;
+  }
+}
+
 /* Gradient text for headline accents.
    The gradient only paints inside the element box, so padding gives descenders (y, g, p) room.
    The negative margin cancels the extra space so the layout does not move. */
@@ -169,10 +183,6 @@ section[id] {
   transform: scale(0.9);
 }
 
-/* Soft glow for the active phone-dock icon */
-.text-glow {
-  text-shadow: 0 0 12px rgba(124, 255, 178, 0.8);
-}
 
 /* Timeline fill: a soft gradient line with a glowing tip */
 .timeline-bar {
@@ -264,6 +274,93 @@ section[id] {
 .prose-blog li + li {
   margin-top: 0.45em;
 }
+/* Section headings: a quiet "#" link. */
+.prose-blog .heading-anchor {
+  margin-left: 0.35em;
+  color: rgba(124, 255, 178, 0.35);
+  font-weight: 400;
+  text-decoration: none;
+}
+.prose-blog .heading-anchor:hover {
+  color: var(--signal);
+}
+
+/* Copy buttons added to the post by PostCopy: section headings and code blocks. */
+.prose-blog .copy-button {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: #9fb0a8;
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(124, 255, 178, 0.2);
+  border-radius: 0.375rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  cursor: pointer;
+  transition: opacity 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.prose-blog .copy-button svg {
+  display: block;
+}
+.prose-blog .copy-button:hover,
+.prose-blog .copy-button.is-copied {
+  color: var(--signal);
+  border-color: rgba(124, 255, 178, 0.5);
+}
+/* Heading copy buttons stay hidden until the heading is hovered, or focused from the keyboard. */
+.prose-blog .copy-reveal {
+  margin-left: 0.6rem;
+  vertical-align: middle;
+  opacity: 0;
+}
+.prose-blog h2:hover .copy-reveal,
+.prose-blog h3:hover .copy-reveal,
+.prose-blog .copy-reveal:focus-visible,
+.prose-blog .copy-reveal.is-copied {
+  opacity: 1;
+}
+@media (hover: none) {
+  .prose-blog .copy-reveal {
+    opacity: 1;
+  }
+}
+
+/* Keep section headings clear of the fixed header when a sidebar link jumps to them. */
+.prose-blog h2,
+.prose-blog h3 {
+  scroll-margin-top: 7rem;
+}
+.prose-blog .table-wrap {
+  overflow-x: auto;
+  border: 1px solid rgba(124, 255, 178, 0.18);
+  border-radius: 0.75rem;
+}
+.prose-blog table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+.prose-blog th,
+.prose-blog td {
+  padding: 0.6em 0.9em;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid rgba(124, 255, 178, 0.12);
+}
+.prose-blog th {
+  color: var(--ink);
+  font-weight: 600;
+  background: rgba(124, 255, 178, 0.06);
+}
+.prose-blog tbody tr:last-child td {
+  border-bottom: 0;
+}
 .prose-blog blockquote {
   border-left: 2px solid var(--signal);
   background: rgba(124, 255, 178, 0.04);
@@ -280,30 +377,62 @@ section[id] {
   border-radius: 0.375rem;
   padding: 0.1em 0.4em;
 }
-.prose-blog pre {
-  position: relative;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  line-height: 1.7;
-  color: #d6e7de;
+/* Code block: a header bar (language name and copy button) above the code. The bar stays in
+   place while long lines scroll sideways inside the code area. */
+.prose-blog .code-block {
   background: rgba(0, 0, 0, 0.7);
   border: 1px solid rgba(124, 255, 178, 0.18);
   border-radius: 0.75rem;
-  padding: 1.6em 1.25em 1.1em;
-  overflow-x: auto;
+  overflow: hidden;
   box-shadow: 0 18px 40px -24px rgba(124, 255, 178, 0.35);
 }
-/* Language name in the corner of each code block, e.g. "ts" */
-.prose-blog pre[data-lang]::before {
-  content: attr(data-lang);
-  position: absolute;
-  top: 0.5em;
-  right: 0.9em;
+.prose-blog .code-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.45rem 0.9rem;
+  border-bottom: 1px solid rgba(124, 255, 178, 0.12);
+  background: rgba(124, 255, 178, 0.03);
+}
+.prose-blog .code-lang {
+  font-family: var(--font-mono);
   font-size: 0.65rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--muted);
 }
+.prose-blog .code-bar .copy-button {
+  margin-left: auto;
+}
+.prose-blog .code-block pre {
+  margin: 0;
+  padding: 1em 1.25em 1.4em;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.7;
+  color: #d6e7de;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.prose-blog .code-block code {
+  white-space: pre;
+}
+
+/* The page and the scrollable boxes in a post (code, tables, the "On this page" list) share one thin scrollbar on both axes,
+   with a green thumb on a dark track, so no white background shows. */
+html,
+.prose-blog pre,
+.prose-blog .table-wrap,
+.toc-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(124, 255, 178, 0.5) rgba(0, 0, 0, 0.6);
+  color-scheme: dark;
+}
+
 .prose-blog hr {
   border: 0;
   height: 1px;

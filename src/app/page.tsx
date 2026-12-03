@@ -321,7 +321,7 @@ export default function Home() {
                 <span className="caret" />
               </h2>
 
-              <div className="relative mt-10 grid gap-3 sm:grid-cols-2">
+              <div className="relative mt-10 grid gap-3">
                 {contact.links.map((l) => {
                   const external = l.href.startsWith("http");
                   return (
