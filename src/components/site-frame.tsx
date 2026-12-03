@@ -18,7 +18,7 @@ export function SiteFrame({ children }: { children: React.ReactNode }) {
       <ScrollProgress />
       <SiteHeader nav={nav} brand={SITE_URL.replace(/^https?:\/\//, "")} version={meta.version} />
 
-      <div className="mx-auto flex min-h-screen max-w-6xl flex-col px-4 pb-24 sm:px-6">
+      <div className="mx-auto flex min-h-screen max-w-6xl flex-col px-4 pb-24 sm:px-6 md:pb-8">
         {children}
 
         {/* The footer sits at the bottom on short pages; sections above add their own spacing. */}

@@ -57,7 +57,7 @@ export function SiteFooter() {
         </div>
       </div>
 
-      <div className="flex flex-col gap-2 border-t border-emerald-400/10 pb-2 pt-5 text-[11px] text-zinc-600 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-2 border-t border-emerald-400/10 pt-5 text-[11px] text-zinc-600 sm:flex-row sm:items-center sm:justify-between">
         <span>
           <span aria-hidden="true" className="text-emerald-400/70">
             ${" "}
