@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import site from "@/content/site.json";
 import { SITE_URL } from "@/lib/site-url";
+import { SiteFrame } from "@/components/site-frame";
 import "./globals.css";
 
 const NAME = "Abhijit Gayen";
@@ -27,7 +28,7 @@ export const metadata: Metadata = {
     "blockchain indexers",
     "Tether",
   ],
-  alternates: { canonical: "/" },
+  alternates: { canonical: "/", types: { "application/rss+xml": `${SITE_URL}/feed.xml` } },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-snippet": -1 } },
   openGraph: {
     type: "profile",
@@ -51,8 +52,11 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <body>{children}</body>
+    <html lang="en" data-scroll-behavior="smooth">
+      <body>
+        {/* One frame for every page, so the header and backdrop never remount when navigating. */}
+        <SiteFrame>{children}</SiteFrame>
+      </body>
     </html>
   );
 }

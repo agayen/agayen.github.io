@@ -21,6 +21,10 @@
       "href": "#stack"
     },
     {
+      "label": "./blog",
+      "href": "/blog"
+    },
+    {
       "label": "./contact",
       "href": "#contact"
     }
@@ -338,6 +342,23 @@
         "href": "https://www.linkedin.com/in/agayen04"
       }
     ]
+  },
+  "blog": {
+    "command": "ls posts/",
+    "title": "Writing",
+    "intro": "Notes on platform engineering, GPU infrastructure and the systems behind this site.",
+    "empty": "No posts yet. Check back soon.",
+    "back": "cd ..",
+    "backLabel": "All posts",
+    "readMore": "read",
+    "minutes": "min read",
+    "perPage": 6,
+    "prev": "← newer",
+    "next": "older →",
+    "tagCommand": "grep -l",
+    "postSingular": "post",
+    "postPlural": "posts",
+    "tagsTitle": "Tags"
   },
   "footer": {
     "left": "exit 0",

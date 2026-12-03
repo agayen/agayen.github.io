@@ -1,11 +1,8 @@
 import Link from "next/link";
 import site from "@/content/site.json";
 import { SITE_URL } from "@/lib/site-url";
-import { NetworkHero } from "@/components/network-hero";
 import { TerminalTyper } from "@/components/terminal-typer";
 import { TypedPrompt } from "@/components/typed-prompt";
-import { SiteHeader } from "@/components/site-header";
-import { ScrollProgress } from "@/components/scroll-progress";
 import { Reveal } from "@/components/reveal";
 import { SpotlightCard } from "@/components/spotlight-card";
 import { CountUp } from "@/components/count-up";
@@ -72,31 +69,17 @@ const jsonLd = {
 };
 
 export default function Home() {
-  const { meta, hero, nav, metrics, work, experience, stack, education, achievements, contact, footer } = site;
+  const { meta, hero, metrics, work, experience, stack, education, achievements, contact } = site;
   const allStack = stack.groups.flatMap((g) => g.items);
 
   return (
-    <main className="relative z-10 min-h-screen overflow-x-hidden font-mono text-zinc-300">
+    <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
-      {/* Animated backdrop: network graph plus drifting colour blobs */}
-      {/* Sits behind all page content (-z-10) so static sections are not painted over. */}
-      <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#05070a]">
-        <div className="glow-orb -left-40 -top-40 h-[32rem] w-[32rem] bg-emerald-500/40" />
-        <div
-          className="glow-orb -right-40 top-[30%] h-[28rem] w-[28rem] bg-sky-500/30"
-          style={{ animationDelay: "-6s" }}
-        />
-        <NetworkHero />
-      </div>
 
-      <ScrollProgress />
-      <SiteHeader nav={nav} brand={SITE_URL.replace(/^https?:\/\//, "")} version={meta.version} />
-
-      <div className="mx-auto max-w-6xl px-4 pb-24 sm:px-6">
-        {/* Hero */}
+      {/* Hero */}
         <section id="top" className="relative grid min-h-[92vh] items-center gap-12 pb-10 pt-28 md:grid-cols-[1.1fr_1fr]">
           <ScrollParallax speed={0.12} max={90}>
           <div className="relative flex flex-col gap-6">
@@ -365,11 +348,6 @@ export default function Home() {
           </Reveal>
         </section>
 
-        <footer className="flex flex-col justify-between gap-2 border-t border-emerald-400/10 pt-6 text-xs text-zinc-600 sm:flex-row">
-          <span>{footer.left}</span>
-          <span>{footer.right}</span>
-        </footer>
-      </div>
-    </main>
+    </>
   );
 }

@@ -31,6 +31,8 @@ export function Reveal({
   React.useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    // threshold 0 means "any part is on screen". A tall element (a long blog post) never
+    // reaches a 12% share of its area on screen, so with a higher threshold it stayed hidden.
     const io = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -38,7 +40,7 @@ export function Reveal({
           io.disconnect();
         }
       },
-      { threshold: 0.12, rootMargin: "0px 0px -6% 0px" }
+      { threshold: 0, rootMargin: "0px 0px -6% 0px" }
     );
     io.observe(el);
     return () => io.disconnect();

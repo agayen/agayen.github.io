@@ -18,7 +18,8 @@ build for GitHub Pages.
 - Scroll-linked parallax, reveal animations and a scrolled header
 - Responsive layout, with a floating bottom navigation dock on phones
 - Respects `prefers-reduced-motion`
-- SEO: page metadata, Open Graph and Twitter cards, JSON-LD (Person and ProfilePage), `robots.txt`, `sitemap.xml`
+- Blog: Markdown posts in `content/blog`, rendered at build time by a small built-in renderer (no Markdown dependency), with pagination, tag pages, reading time and an RSS feed
+- SEO: page metadata, Open Graph and Twitter cards, JSON-LD (Person, ProfilePage and BlogPosting), `robots.txt`, a generated `sitemap.xml`
 - Logo and favicon set (SVG, PNG, ICO, Apple touch icon)
 
 ## Getting started
@@ -52,27 +53,72 @@ Almost all text on the page comes from one file, [`src/content/site.json`](src/c
 - `stack`: technology groups
 - `education` and `achievements`
 - `contact`: heading and links
+- `blog`: heading, intro and labels for the blog pages
 - `footer`: footer text
 
 Edit the JSON and the page updates. Keep the JSON valid, as the build reads it directly.
+
+### Writing a blog post
+
+Add a Markdown file to `content/blog`. The file name becomes the URL: `my-post.md` is published at `/blog/my-post`.
+
+````markdown
+---
+title: My post title
+date: 2026-12-10
+summary: One or two sentences for the list, search results and feed.
+tags: [infrastructure, notes]
+---
+
+## First section
+
+Write normally. Code blocks get a styled box with the language name:
+
+```ts
+console.log("hello");
+```
+````
+
+Frontmatter fields:
+
+| Field     | Required | Notes                                                          |
+| --------- | -------- | -------------------------------------------------------------- |
+| `title`   | yes      | Post title                                                     |
+| `date`    | yes      | `YYYY-MM-DD`. Posts are listed newest first.                   |
+| `summary` | yes      | Shown in the list, meta description and feed                   |
+| `tags`    | no       | List of short tags                                             |
+| `updated` | no       | `YYYY-MM-DD`, shown as "updated" on the post                   |
+| `draft`   | no       | `true` hides the post from the build. Drafts show in `npm run dev`. |
+
+The sample posts in `content/blog` show the format. Replace or delete them when you publish your own.
+
+Tags and file names must use lowercase letters, numbers and hyphens. The names `page` and `tag` are reserved.
+
+### Pagination and tags
+
+- The list at `/blog` shows `perPage` posts per page (default 6, set in `src/content/site.json`). Page 2 is `/blog/page/2`, and so on.
+- Each tag has its own page at `/blog/tag/<tag>` listing all posts with that tag. Tags are also listed at the top of the blog.
+- All of these pages are generated at build time, so they work on GitHub Pages.
 
 Other places to know about:
 
 - `src/app/layout.tsx`: global metadata, Open Graph and Twitter settings
 - `src/app/page.tsx`: page structure, structured data (JSON-LD)
-- `src/app/globals.css`: theme colours, animations and utility classes
+- `src/app/globals.css`: theme colours, animations, and the `.prose-blog` styles for blog posts
 - `src/app/icon.svg`: the logo source. `src/components/logo.tsx` must match it.
-- `public/robots.txt` and `public/sitemap.xml`: these hold the production URL. The deploy workflow rewrites them for the actual GitHub Pages address.
+- `public/robots.txt`: the production URL in it is rewritten by the deploy workflow for the actual GitHub Pages address.
 
 ## Project structure
 
 ```
+content/
+  blog/         Markdown blog posts (one file per post)
 src/
-  app/          Routes, layout, global CSS, icons and the social image
+  app/          Routes (home, blog, feed.xml, sitemap), layout, global CSS, icons
   components/   UI and animation components (header, reveal, parallax, typers, ...)
   content/      site.json, the single source for page text
-  lib/          Small helpers (class names, site URL)
-public/         Static files served as-is (robots.txt, sitemap.xml, .nojekyll)
+  lib/          Blog loader and Markdown rendering, class names, site URL
+public/         Static files served as-is (robots.txt, .nojekyll)
 .github/
   workflows/    deploy.yml, the GitHub Pages deployment
 ```
@@ -87,7 +133,7 @@ On every push to `main` (or a manual run), the workflow:
 2. Works out the public URL from the repository name:
    - `agayen.github.io` gives `https://agayen.github.io` (root site).
    - Any other repository gives `https://agayen.github.io/<repo>` (project page).
-3. Rewrites `robots.txt` and `sitemap.xml` to use that URL.
+3. Rewrites `robots.txt` to use that URL. (`sitemap.xml` and `feed.xml` are generated during the build from the same URL.)
 4. Runs `npm run build` with `BASE_PATH` and `SITE_URL` set, producing a static export in `out/`.
 5. Uploads `out/` and deploys it to GitHub Pages.
 
@@ -106,8 +152,9 @@ The output is in `out/`. To check a project-page build, set `BASE_PATH` and `SIT
 - Canonical URL, title template and description set in `src/app/layout.tsx`
 - Open Graph (`profile` type) and Twitter (`summary_large_image`) metadata
 - Social preview image at `src/app/opengraph-image.png`
-- Person, WebSite and ProfilePage JSON-LD, rendered in `src/app/page.tsx`
-- `robots.txt` and `sitemap.xml` in `public/`
+- Person, WebSite and ProfilePage JSON-LD, rendered in `src/app/page.tsx`; BlogPosting JSON-LD on each post
+- `robots.txt` in `public/`; `sitemap.xml` generated from the pages and posts in `src/app/sitemap.ts`
+- RSS feed at `/feed.xml`, linked from the pages for feed readers
 - Crawlable text for the animated terminal sections, and visually hidden section headings
 
 ## License

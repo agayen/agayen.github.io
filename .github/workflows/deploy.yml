@@ -43,11 +43,11 @@ jobs:
             echo "site_url=https://${OWNER}.github.io/${REPO}" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Point robots.txt and sitemap.xml at this site
+      - name: Point robots.txt at this site
         env:
           SITE_URL: ${{ steps.site.outputs.site_url }}
         run: |
-          sed -i "s|https://${GITHUB_REPOSITORY_OWNER}.github.io|${SITE_URL}|g" public/robots.txt public/sitemap.xml
+          sed -i "s|https://${GITHUB_REPOSITORY_OWNER}.github.io|${SITE_URL}|g" public/robots.txt
 
       - name: Build static site
         env:

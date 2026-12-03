@@ -1,6 +1,8 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { Logo } from "@/components/logo";
 
@@ -11,13 +13,20 @@ const GLYPH: Record<string, string> = {
   "#work": "▣",
   "#log": "◎",
   "#stack": "≡",
+  "/blog": "✎",
   "#contact": "✉",
 };
 
-// Sticky top bar for desktop, plus a bottom dock on phones.
-// Both highlight the section currently in view.
+// Sticky top bar for desktop, plus a bottom dock on phones. This header is rendered once
+// by the root layout, so it stays mounted while moving between pages.
+//
+// On the home page "#section" items highlight the section in view. On other pages they
+// link back to "/#section", and "/blog" items highlight while you are inside the blog.
 export function SiteHeader({ nav, brand, version }: { nav: NavItem[]; brand: string; version: string }) {
-  const [active, setActive] = React.useState("");
+  const pathname = usePathname();
+  const onHome = pathname === "/";
+
+  const [activeSection, setActiveSection] = React.useState("");
   const [scrolled, setScrolled] = React.useState(false);
 
   // Tighten the bar and reveal the phone dock once the page has scrolled away from the top.
@@ -28,8 +37,11 @@ export function SiteHeader({ nav, brand, version }: { nav: NavItem[]; brand: str
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Section highlighting, home page only.
   React.useEffect(() => {
+    if (!onHome) return;
     const sections = nav
+      .filter((n) => n.href.startsWith("#"))
       .map((n) => document.getElementById(n.href.replace("#", "")))
       .filter((el): el is HTMLElement => el !== null);
 
@@ -37,15 +49,24 @@ export function SiteHeader({ nav, brand, version }: { nav: NavItem[]; brand: str
       (entries) => {
         for (const e of entries) {
           const hash = `#${e.target.id}`;
-          if (e.isIntersecting) setActive(hash);
-          else setActive((cur) => (cur === hash ? "" : cur));
+          if (e.isIntersecting) setActiveSection(hash);
+          else setActiveSection((cur) => (cur === hash ? "" : cur));
         }
       },
       { rootMargin: "-40% 0px -55% 0px" }
     );
     sections.forEach((s) => io.observe(s));
     return () => io.disconnect();
-  }, [nav]);
+  }, [nav, onHome]);
+
+  // Which nav item is current: a section on the home page, or the page section for other pages.
+  const activeKey = onHome
+    ? activeSection
+    : (nav.find((n) => n.href.startsWith("/") && (pathname === n.href || pathname.startsWith(`${n.href}/`)))?.href ??
+      "");
+
+  // Section links only work on the home page, so elsewhere they point back to "/#section".
+  const hrefFor = (href: string) => (href.startsWith("#") && !onHome ? `/${href}` : href);
 
   return (
     <>
@@ -63,18 +84,18 @@ export function SiteHeader({ nav, brand, version }: { nav: NavItem[]; brand: str
             scrolled ? "h-12" : "h-14"
           )}
         >
-          <a href="#top" className="flex items-center gap-2.5 text-emerald-300">
+          <Link href={onHome ? "#top" : "/"} className="flex items-center gap-2.5 text-emerald-300">
             <Logo className="size-6 shrink-0" />
             {brand}
-          </a>
+          </Link>
 
           <nav className="hidden items-center gap-1 md:flex">
             {nav.map((n) => {
-              const on = active === n.href;
+              const on = activeKey === n.href;
               return (
-                <a
+                <Link
                   key={n.href}
-                  href={n.href}
+                  href={hrefFor(n.href)}
                   aria-current={on ? "true" : undefined}
                   className={cn(
                     "rounded px-3 py-1.5 transition-colors",
@@ -82,7 +103,7 @@ export function SiteHeader({ nav, brand, version }: { nav: NavItem[]; brand: str
                   )}
                 >
                   {n.label}
-                </a>
+                </Link>
               );
             })}
           </nav>
@@ -91,7 +112,7 @@ export function SiteHeader({ nav, brand, version }: { nav: NavItem[]; brand: str
         </div>
       </header>
 
-      {/* Phone dock: a floating bar of sections that slides up once you leave the hero. */}
+      {/* Phone dock: a floating bar of sections that slides up once you leave the top of the page. */}
       <nav
         aria-label="Sections"
         className={cn(
@@ -100,13 +121,16 @@ export function SiteHeader({ nav, brand, version }: { nav: NavItem[]; brand: str
         )}
         style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
       >
-        <div className="grid grid-cols-4 gap-1 rounded-2xl border border-emerald-400/20 bg-black/80 p-1.5 shadow-[0_18px_50px_-12px_rgba(0,0,0,0.9),0_0_30px_-8px_rgba(124,255,178,0.35)] backdrop-blur-xl">
+        <div
+          className="grid gap-1 rounded-2xl border border-emerald-400/20 bg-black/80 p-1.5 shadow-[0_18px_50px_-12px_rgba(0,0,0,0.9),0_0_30px_-8px_rgba(124,255,178,0.35)] backdrop-blur-xl"
+          style={{ gridTemplateColumns: `repeat(${nav.length}, minmax(0, 1fr))` }}
+        >
           {nav.map((n) => {
-            const on = active === n.href;
+            const on = activeKey === n.href;
             return (
-              <a
+              <Link
                 key={n.href}
-                href={n.href}
+                href={hrefFor(n.href)}
                 aria-current={on ? "true" : undefined}
                 className={cn(
                   "flex flex-col items-center gap-0.5 rounded-xl py-2 text-[11px] transition-colors",
@@ -115,7 +139,7 @@ export function SiteHeader({ nav, brand, version }: { nav: NavItem[]; brand: str
               >
                 <span className={cn("text-base leading-none", on && "text-glow")}>{GLYPH[n.href] ?? "•"}</span>
                 <span>{n.label.replace("./", "")}</span>
-              </a>
+              </Link>
             );
           })}
         </div>

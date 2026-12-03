@@ -40,5 +40,6 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# AI
-.claude
+# AI / Claude Code (local settings, memory, launch configs, worktrees)
+.claude/
+CLAUDE.local.md
