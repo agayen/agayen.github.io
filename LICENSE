@@ -1,0 +1,28 @@
+Proprietary License
+
+Copyright (c) 2026 Abhijit Gayen. All rights reserved.
+
+This repository contains the source code, content, design, images and logo of
+the personal website of Abhijit Gayen ("the Website").
+
+1. Viewing. You may view this source code in a browser or on GitHub, and visit
+   the deployed Website, for personal, non-commercial reference.
+
+2. No other rights. Except as stated in clause 1, no licence is granted. You
+   may not copy, modify, merge, publish, distribute, sublicense, sell, or
+   create derivative works from any part of this repository, including the
+   code, text, images, logo and site design, without prior written permission
+   from the copyright holder.
+
+3. Trademarks. The name "Abhijit Gayen", the logo and the site branding are
+   not licensed for use in a way that suggests endorsement, affiliation or
+   sponsorship.
+
+4. Third-party software. Dependencies listed in package.json remain under their
+   own licences. This licence does not change those terms.
+
+5. No warranty. The Website and this repository are provided "as is", without
+   warranty of any kind, express or implied.
+
+To request permission for any use not covered above, contact the copyright
+holder through the contact details on the Website.
