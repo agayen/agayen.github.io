@@ -33,6 +33,12 @@ const jsonLd = {
       url: SITE_URL,
       name: site.meta.title,
       description: site.meta.description,
+      primaryImageOfPage: {
+        "@type": "ImageObject",
+        url: `${SITE_URL}/opengraph-image.png`,
+        width: 1200,
+        height: 630,
+      },
       isPartOf: { "@id": `${SITE_URL}/#website` },
       about: { "@id": `${SITE_URL}/#person` },
     },

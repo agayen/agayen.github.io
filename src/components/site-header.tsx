@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { cn } from "@/lib/utils";
+import { Logo } from "@/components/logo";
 
 type NavItem = { label: string; href: string };
 
@@ -62,8 +63,8 @@ export function SiteHeader({ nav, brand, version }: { nav: NavItem[]; brand: str
             scrolled ? "h-12" : "h-14"
           )}
         >
-          <a href="#top" className="flex items-center gap-2 text-emerald-300">
-            <span className="pulse-dot size-2 rounded-full bg-emerald-300" />
+          <a href="#top" className="flex items-center gap-2.5 text-emerald-300">
+            <Logo className="size-6 shrink-0" />
             {brand}
           </a>
 
